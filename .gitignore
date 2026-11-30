@@ -445,3 +445,7 @@ kiro_document/Thermal Label Printer CD 20260311/User Manual/Label only printer u
 kiro_document/Thermal Label Printer CD 20260311/Windows Driver/Label Mode Windows Driver/Label Printer Driver Setup_V1.2.exe
 kiro_document/Thermal Label Printer CD 20260311/Windows Driver/Receipt Mode Windows Driver/POS-80-Series.exe
 kiro_document/17542768551tq.pdf
+.claude/agents/tester.md
+.claude/skills/cambio/SKILL.md
+tests/v4posme_PrinterBarCode.Tests/Code128EncoderTests.cs
+tests/v4posme_PrinterBarCode.Tests/v4posme_PrinterBarCode.Tests.csproj
