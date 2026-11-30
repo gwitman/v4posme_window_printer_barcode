@@ -80,6 +80,18 @@ namespace v4posme_PrinterBarCode.Services
                 if (preview.Length > 1000) preview = preview.Substring(0, 1000) + "... [truncado]";
                 Logger.Info("Datos descargados (extracto): " + preview);
 
+                // El WAF de SiteGround puede responder 200 con una pagina de captcha
+                // (redireccion a /.well-known/sgcaptcha/) en lugar del JSON.
+                if (json != null && json.TrimStart().StartsWith("<")
+                    && json.IndexOf("sgcaptcha", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    Logger.Error($"El servidor (SiteGround) devolvio un CAPTCHA en lugar del JSON. User-Agent usado: {ua}");
+                    throw new InvalidOperationException(
+                        "El servidor bloqueo la peticion con un CAPTCHA anti-bot (SiteGround). " +
+                        "Pruebe otro User-Agent en Configuracion o solicite que se agregue la IP " +
+                        "publica de este equipo a la lista blanca del hosting.");
+                }
+
                 var products = Parse(json);
                 Logger.Info($"Productos cargados: {products.Count}");
                 return products;

@@ -219,7 +219,32 @@ namespace v4posme_PrinterBarCode.Forms
 
         // ------------------------------------------------------------- Carga
 
+        private bool _isLoading;
+
         private async Task LoadProductsAsync()
+        {
+            // Evita peticiones simultaneas/repetidas (p. ej. varios clics en Recargar):
+            // el WAF del hosting pide CAPTCHA si una IP consulta demasiadas veces.
+            if (_isLoading)
+            {
+                Logger.Info("Carga de productos ignorada: ya hay una descarga en curso.");
+                return;
+            }
+            _isLoading = true;
+            btnReload.Enabled = false;
+
+            try
+            {
+                await LoadProductsCoreAsync();
+            }
+            finally
+            {
+                _isLoading = false;
+                btnReload.Enabled = true;
+            }
+        }
+
+        private async Task LoadProductsCoreAsync()
         {
             using (var loading = new LoadingForm())
             {
